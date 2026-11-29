@@ -326,7 +326,6 @@
   <div class="ambient-orb" style="width: 220px; height: 220px; background: rgba(184,161,243,0.18); top: 5%; left: -5%;"></div>
   <div class="ambient-orb" style="width: 240px; height: 240px; background: rgba(242,139,156,0.15); bottom: 5%; right: -5%; animation-delay: -5s;"></div>
 
-  <!-- Audio Musik Latar (Bisa diganti nama file mp3 lokal jika diupload ke GitHub, misal: src="lagu.mp3") -->
   <audio id="bg-music" loop>
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
   </audio>
@@ -342,16 +341,9 @@
 
     <div id="app-content" class="step-content"></div>
   </div>
-
-  <script>
-    // ==========================================
-    // 1. TEMPEL LINK FORMSPREE KAMU DI SINI
-    // ==========================================
+    <script>
     const LINK_FORMSPREE = "https://formspree.io/f/mdegvjyr";
     
-    // ==========================================
-    // 2. PENGATURAN FOTO (Ganti dengan nama file foto di GitHub, misal "foto1.jpg")
-    // ==========================================
     const FOTO_PERTAMA = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80";
     const FOTO_MIE_AYAM = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80";
 
@@ -403,7 +395,6 @@
     }
 
     const steps = [
-      // STEP 0: Pembuka
       () => `
         <div class="badge">✨ Special Message</div>
         <h2>Hai kamu, ada sesuatu kecil nih buatmu...</h2>
@@ -411,7 +402,6 @@
         <button class="btn btn-primary" onclick="mulaiPerjalanan()">Buka Sekarang 🤍</button>
       `,
 
-      // STEP 1: Mini-Game Tangkap 5 Hati
       () => `
         <div class="badge">🎮 Mini Game Dulu!</div>
         <h2>Tangkap 5 hati yang muncul ya!</h2>
@@ -419,7 +409,6 @@
         <div class="game-arena" id="game-arena"></div>
       `,
 
-      // STEP 2: Foto & Pertanyaan Kabar
       () => `
         <div class="badge">🌸 Pertanyaan 1 / 4</div>
         <div class="photo-frame">
@@ -432,7 +421,6 @@
         <button class="btn btn-primary" onclick="simpanDanLanjut('kabar', 'input-kabar', 3)">Lanjut 👉</button>
       `,
 
-      // STEP 3: Pertanyaan Sedang Apa
       () => `
         <div class="badge">🌙 Pertanyaan 2 / 4</div>
         <h2>Lagi sibuk apa sekarang?</h2>
@@ -441,7 +429,6 @@
         <button class="btn btn-primary" onclick="simpanDanLanjut('sedangApa', 'input-sedang-apa', 4)">Berikutnya ✨</button>
       `,
 
-      // STEP 4: Ungkapan Rindu
       () => `
         <div class="badge">💌 Pertanyaan 3 / 4</div>
         <h2>Jujur deh... aku kangen banget 🤍</h2>
@@ -450,7 +437,6 @@
         <button class="btn btn-primary" onclick="simpanDanLanjut('rindu', 'input-rindu', 5)">Lanjut ke Pertanyaan Penting 👀</button>
       `,
 
-      // STEP 5: Pertanyaan Jebakan ("Kamu sayang aku nggak?")
       () => `
         <div class="badge">⚠️ Pertanyaan Wajib Jawab</div>
         <h2>Kamu sayang aku nggak?</h2>
@@ -461,7 +447,6 @@
         </div>
       `,
 
-      // STEP 6: Ajakan Makan Mie Ayam
       () => `
         <div class="badge">🍜 Ajakan Spesial</div>
         <div class="photo-frame">
@@ -471,4 +456,189 @@
         <h2>Kapan kita makan mie ayam bareng?</h2>
         <p>Tulis hari atau jam kosongmu kapan, biar nanti aku yang jemput dan traktir!</p>
         <input type="text" id="input-mie-ayam" placeholder="Contoh: Hari Sabtu sore / Minggu siang..." value="${jawabanUser.mieAyam}">
-        <button class="btn btn-mint" onclick="simpan
+        <button class="btn btn-mint" onclick="simpanDanLanjut('mieAyam', 'input-mie-ayam', 7)">Lihat Hasil Jawaban 🎉</button>
+      `,
+
+      () => `
+        <div class="badge">✨ Terakhir!</div>
+        <h2>Makasih udah jawab semuanya 🤍</h2>
+        <p>Klik tombol di bawah ini buat nyimpen jawabanmu ya!</p>
+        <div class="summary-box">
+          <div class="summary-item">
+            <div class="summary-q">Kabar hari ini:</div>
+            <div>${escapeHtml(jawabanUser.kabar)}</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-q">Lagi ngapain:</div>
+            <div>${escapeHtml(jawabanUser.sedangApa)}</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-q">Soal kangen:</div>
+            <div>${escapeHtml(jawabanUser.rindu)}</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-q">Sayang aku nggak:</div>
+            <div>${escapeHtml(jawabanUser.sayang)}</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-q">Jadwal makan mie ayam:</div>
+            <div>${escapeHtml(jawabanUser.mieAyam)}</div>
+          </div>
+        </div>
+        <button class="btn btn-mint" id="btn-submit" onclick="kirimOtomatis()">Simpan & Selesai 🤍</button>
+      `
+    ];
+
+    function renderStep(index) {
+      currentStep = index;
+      updateProgress(index, steps.length);
+      
+      appContent.classList.remove("step-content");
+      void appContent.offsetWidth;
+      appContent.classList.add("step-content");
+      
+      appContent.innerHTML = steps[index]();
+
+      if (index === 1) {
+        mulaiMiniGame();
+      }
+    }
+
+    function mulaiPerjalanan() {
+      playMusicAuto();
+      renderStep(1);
+    }
+
+    function mulaiMiniGame() {
+      score = 0;
+      const arena = document.getElementById("game-arena");
+      const scoreDisplay = document.getElementById("score-display");
+      const icons = ["🤍", "💖", "✨", "🌸"];
+
+      function spawnHeart() {
+        if (!arena) return;
+        arena.innerHTML = "";
+        const target = document.createElement("div");
+        target.className = "floating-target";
+        target.innerText = icons[Math.floor(Math.random() * icons.length)];
+
+        const maxX = arena.clientWidth - 45;
+        const maxY = arena.clientHeight - 45;
+        target.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + "px";
+        target.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + "px";
+
+        target.onclick = () => {
+          score++;
+          scoreDisplay.innerText = `${score} / 5`;
+          if (score >= 5) {
+            clearInterval(gameInterval);
+            arena.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:var(--accent-mint); font-weight:700;">Yeay Berhasil! 🎉</div>`;
+            setTimeout(() => renderStep(2), 700);
+          } else {
+            spawnHeart();
+          }
+        };
+
+        arena.appendChild(target);
+      }
+
+      spawnHeart();
+      gameInterval = setInterval(() => {
+        if (currentStep === 1 && score < 5) {
+          spawnHeart();
+        } else {
+          clearInterval(gameInterval);
+        }
+      }, 1300);
+    }
+
+    function simpanDanLanjut(key, inputId, nextStep) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) {
+        const el = document.getElementById(inputId);
+        el.style.borderColor = "#f28b9c";
+        el.placeholder = "Isi dulu dong jawabannya biar aku tau 🥺...";
+        return;
+      }
+      jawabanUser[key] = val;
+      renderStep(nextStep);
+    }
+
+    function kaburTombol(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById("btn-kabur");
+      const arena = document.getElementById("trap-arena");
+      const hint = document.getElementById("trap-hint");
+      
+      dodgeCount++;
+      const pesanGodaan = [
+        "Eits nggak kena! Pencet yang atas dong 😜",
+        "Wlee kabur lagi, pilih yang 'sayang bangett' aja!",
+        "Nggak bakal bisa dipencet tombol yang ini 😂",
+        "Udah nyerah aja, klik tombol yang atas 🤍"
+      ];
+      hint.innerText = pesanGodaan[dodgeCount % pesanGodaan.length];
+      hint.style.color = "var(--accent-peach)";
+
+      const maxX = arena.clientWidth - btn.offsetWidth - 10;
+      const maxY = arena.clientHeight - btn.offsetHeight - 5;
+
+      const randomX = Math.max(5, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(62, Math.floor(Math.random() * maxY));
+
+      btn.style.left = randomX + "px";
+      btn.style.top = randomY + "px";
+    }
+
+    function pilihSayang() {
+      jawabanUser.sayang = "Iyaa sayang sayang bangett 🤍";
+      renderStep(6);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    async function kirimOtomatis() {
+      const btn = document.getElementById("btn-submit");
+      btn.innerText = "Menyimpan jawaban... ⏳";
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(LINK_FORMSPREE, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            "1. Kabar hari ini": jawabanUser.kabar,
+            "2. Lagi ngapain": jawabanUser.sedangApa,
+            "3. Soal kangen": jawabanUser.rindu,
+            "4. Sayang kamu nggak": jawabanUser.sayang,
+            "5. Jadwal makan mie ayam": jawabanUser.mieAyam
+          })
+        });
+
+        if (response.ok) {
+          appContent.innerHTML = `
+            <div class="badge">🤍 Tersimpan!</div>
+            <h2>Yeay, makasih banyak ya! ✨</h2>
+            <p>Semua jawabanmu udah masuk. Sampai ketemu di jadwal makan mie ayam kita nanti ya! 🍜</p>
+          `;
+        } else {
+          btn.innerText = "Coba klik lagi 🤍";
+          btn.disabled = false;
+        }
+      } catch (err) {
+        btn.innerText = "Koneksi terganggu, klik lagi ya";
+        btn.disabled = false;
+      }
+    }
+
+    renderStep(0);
+  </script>
+</body>
+</html>
