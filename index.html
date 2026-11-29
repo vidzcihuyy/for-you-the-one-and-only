@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Special For You ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-dark: #13111c;
+      --card-bg: rgba(30, 27, 46, 0.78);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --text-main: #f4f1ea;
+      --text-muted: #b5b0c4;
+      --accent-rose: #f28b9c;
+      --accent-peach: #f6bd8b;
+      --accent-lavender: #b8a1f3;
+      --accent-mint: #8ce0c3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(184, 161, 243, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(242, 139, 156, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(140, 224, 195, 0.08) 0%, transparent 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.1); }
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(30, 27, 46, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--accent-peach);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 28px 22px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      z-index: 10;
+      position: relative;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent-lavender), var(--accent-rose), var(--accent-peach));
+      border-radius: 10px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-content {
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      background: rgba(184, 161, 243, 0.15);
+      color: var(--accent-lavender);
+      border: 1px solid rgba(184, 161, 243, 0.3);
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .photo-frame {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 10px 16px 10px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+      text-align: center;
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .photo-caption {
+      font-size: 0.8rem;
+      color: var(--accent-peach);
+      font-weight: 500;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: rgba(19, 17, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 18px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      resize: none;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(242, 139, 156, 0.15);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-lavender));
+      color: #13111c;
+      box-shadow: 0 8px 20px rgba(242, 139, 156, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, var(--accent-mint), var(--accent-peach));
+      color: #13111c;
+      box-shadow: 0 8px 20px rgba(140, 224, 195, 0.22);
+    }
+
+    .game-arena {
+      width: 100%;
+      height: 220px;
+      background: rgba(19, 17, 28, 0.6);
+      border: 1px dashed rgba(242, 139, 156, 0.4);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .floating-target {
+      position: absolute;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      animation: pulseTarget 1.2s infinite alternate;
+    }
+
+    .floating-target:active {
+      transform: scale(1.4);
+    }
+
+    @keyframes pulseTarget {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.12); }
+    }
+
+    .trap-arena {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn-runaway {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: absolute;
+      top: 68px;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .summary-box {
+      background: rgba(19, 17, 28, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .summary-item {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .summary-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .summary-q {
+      color: var(--accent-peach);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-orb" style="width: 220px; height: 220px; background: rgba(184,161,243,0.18); top: 5%; left: -5%;"></div>
+  <div class="ambient-orb" style="width: 240px; height: 240px; background: rgba(242,139,156,0.15); bottom: 5%; right: -5%; animation-delay: -5s;"></div>
+
+  <!-- Audio Musik Latar (Bisa diganti nama file mp3 lokal jika diupload ke GitHub, misal: src="lagu.mp3") -->
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="music-toggle" onclick="toggleMusic()">
+    <span id="music-icon">🔇</span> <span id="music-text">Musik Off</span>
+  </button>
+
+  <div class="container">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div id="app-content" class="step-content"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. TEMPEL LINK FORMSPREE KAMU DI SINI
+    // ==========================================
+    const LINK_FORMSPREE = "https://formspree.io/f/GANTI_DENGAN_KODE_KAMU";
+    
+    // ==========================================
+    // 2. PENGATURAN FOTO (Ganti dengan nama file foto di GitHub, misal "foto1.jpg")
+    // ==========================================
+    const FOTO_PERTAMA = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80";
+    const FOTO_MIE_AYAM = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80";
+
+    const audio = document.getElementById("bg-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicText = document.getElementById("music-text");
+    const appContent = document.getElementById("app-content");
+    const progressBar = document.getElementById("progress-bar");
+
+    let isPlaying = false;
+    let currentStep = 0;
+    let score = 0;
+    let gameInterval = null;
+    let dodgeCount = 0;
+
+    const jawabanUser = {
+      kabar: "",
+      sedangApa: "",
+      rindu: "",
+      sayang: "Iyaa sayang sayang bangett 🤍",
+      mieAyam: ""
+    };
+
+    function playMusicAuto() {
+      if (!isPlaying) {
+        audio.volume = 0.45;
+        audio.play().then(() => {
+          isPlaying = true;
+          musicIcon.innerText = "🎵";
+          musicText.innerText = "Playing";
+        }).catch(() => {});
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicIcon.innerText = "🔇";
+        musicText.innerText = "Paused";
+      } else {
+        playMusicAuto();
+      }
+    }
+
+    function updateProgress(step, total) {
+      const percent = Math.min(100, Math.round(((step + 1) / total) * 100));
+      progressBar.style.width = percent + "%";
+    }
+
+    const steps = [
+      // STEP 0: Pembuka
+      () => `
+        <div class="badge">✨ Special Message</div>
+        <h2>Hai kamu, ada sesuatu kecil nih buatmu...</h2>
+        <p>Sebelum mulai, pastikan volume HP kamu nyala sedikit ya biar suasananya makin enak. Siap?</p>
+        <button class="btn btn-primary" onclick="mulaiPerjalanan()">Buka Sekarang 🤍</button>
+      `,
+
+      // STEP 1: Mini-Game Tangkap 5 Hati
+      () => `
+        <div class="badge">🎮 Mini Game Dulu!</div>
+        <h2>Tangkap 5 hati yang muncul ya!</h2>
+        <p>Ketuk hati yang muncul di dalam kotak biar pesannya kebuka. Skor: <strong style="color:var(--accent-rose);" id="score-display">0 / 5</strong></p>
+        <div class="game-arena" id="game-arena"></div>
+      `,
+
+      // STEP 2: Foto & Pertanyaan Kabar
+      () => `
+        <div class="badge">🌸 Pertanyaan 1 / 4</div>
+        <div class="photo-frame">
+          <img src="${FOTO_PERTAMA}" alt="Kenangan">
+          <div class="photo-caption">Cuma mau ngingetin kalau kamu selalu spesial ✨</div>
+        </div>
+        <h2>Kamu apa kabar hari ini?</h2>
+        <p>Ceritain singkat aja, hari ini capek nggak atau lagi seneng?</p>
+        <textarea id="input-kabar" rows="3" placeholder="Tulis jawabanmu di sini ya...">${jawabanUser.kabar}</textarea>
+        <button class="btn btn-primary" onclick="simpanDanLanjut('kabar', 'input-kabar', 3)">Lanjut 👉</button>
+      `,
+
+      // STEP 3: Pertanyaan Sedang Apa
+      () => `
+        <div class="badge">🌙 Pertanyaan 2 / 4</div>
+        <h2>Lagi sibuk apa sekarang?</h2>
+        <p>Lagi santai rebahan, nugas, atau baru selesai beraktivitas?</p>
+        <textarea id="input-sedang-apa" rows="3" placeholder="Ketik kegiatanmu sekarang...">${jawabanUser.sedangApa}</textarea>
+        <button class="btn btn-primary" onclick="simpanDanLanjut('sedangApa', 'input-sedang-apa', 4)">Berikutnya ✨</button>
+      `,
+
+      // STEP 4: Ungkapan Rindu
+      () => `
+        <div class="badge">💌 Pertanyaan 3 / 4</div>
+        <h2>Jujur deh... aku kangen banget 🤍</h2>
+        <p>Udah lama rasanya nggak ngobrol lama atau ketemu langsung. Kalau kamu, kangen aku juga nggak?</p>
+        <textarea id="input-rindu" rows="3" placeholder="Jawab jujur ya jangan bohong...">${jawabanUser.rindu}</textarea>
+        <button class="btn btn-primary" onclick="simpanDanLanjut('rindu', 'input-rindu', 5)">Lanjut ke Pertanyaan Penting 👀</button>
+      `,
+
+      // STEP 5: Pertanyaan Jebakan ("Kamu sayang aku nggak?")
+      () => `
+        <div class="badge">⚠️ Pertanyaan Wajib Jawab</div>
+        <h2>Kamu sayang aku nggak?</h2>
+        <p id="trap-hint">Pilih salah satu jawaban di bawah ini. Awas jangan salah pencet!</p>
+        <div class="trap-arena" id="trap-arena">
+          <button class="btn btn-primary" style="z-index: 5;" onclick="pilihSayang()">Iyaa sayang sayang bangett 🤍</button>
+          <button class="btn-runaway" id="btn-kabur" ontouchstart="kaburTombol(event)" onclick="kaburTombol(event)">Pake nanya 😒</button>
+        </div>
+      `,
+
+      // STEP 6: Ajakan Makan Mie Ayam
+      () => `
+        <div class="badge">🍜 Ajakan Spesial</div>
+        <div class="photo-frame">
+          <img src="${FOTO_MIE_AYAM}" alt="Mie Ayam">
+          <div class="photo-caption">Mie ayam + es teh manis kayaknya enak banget nih 🤤</div>
+        </div>
+        <h2>Kapan kita makan mie ayam bareng?</h2>
+        <p>Tulis hari atau jam kosongmu kapan, biar nanti aku yang jemput dan traktir!</p>
+        <input type="text" id="input-mie-ayam" placeholder="Contoh: Hari Sabtu sore / Minggu siang..." value="${jawabanUser.mieAyam}">
+        <button class="btn btn-mint" onclick="simpan
